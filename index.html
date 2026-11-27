@@ -1,1 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen Bahasa Indonesia SMA - Materi Puisi</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --accent: #f59e0b;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
 
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.65;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .header-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 28px 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border-bottom: 5px solid var(--accent);
+        }
+
+        .header-card h1 {
+            margin: 0 0 8px 0;
+            font-size: 1.65rem;
+        }
+
+        .header-card p {
+            margin: 0;
+            opacity: 0.92;
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .badge {
+            background: #ccfbf1;
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .poem-quote {
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 12px 16px;
+            margin: 10px 0 14px 0;
+            font-style: italic;
+            font-family: 'Georgia', serif;
+            color: #334155;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            background-color: #f0fdfa;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: var(--primary);
+        }
+
+        .explanation-box {
+            display: none;
+            margin-top: 16px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .explanation-correct {
+            background-color: #dcfce7;
+            border-left: 4px solid var(--success);
+            color: #14532d;
+        }
+
+        .explanation-wrong {
+            background-color: #fee2e2;
+            border-left: 4px solid var(--danger);
+            color: #7f1d1d;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 28px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-submit:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        #result-summary {
+            display: none;
+            text-align: center;
+            border: 2px solid var(--primary);
+        }
+
+        .score-display {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .email-status {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-card">
+        <h1>Asesmen Sumatif Bahasa Indonesia SMA</h1>
+        <p>Materi Pokok: Apresiasi & Analisis Puisi (30 Soal Benar / Salah) • Pembahasan Otomatis</p>
+    </div>
+
+    <!-- Identitas Siswa -->
+    <div class="card" id="identity-card">
+        <h3>Identitas Peserta Didik</h3>
+        <div class="form-group">
+            <label for="student-name">Nama Lengkap Siswa *</label>
+            <input type="text" id="student-name" placeholder="Masukkan nama lengkap Anda..." required>
+        </div>
+        <div class="form-group">
+            <label for="student-class">Kelas *</label>
+            <select id="student-class" required>
+                <option value="">-- Pilih Kelas --</option>
+                <option value="X-1">Kelas X-1</option>
+                <option value="X-2">Kelas X-2</option>
+                <option value="X-3">Kelas X-3</option>
+                <option value="XI-1">Kelas XI-1</option>
+                <option value="XI-2">Kelas XI-2</option>
+                <option value="XII-1">Kelas XII-1</option>
+                <option value="XII-2">Kelas XII-2</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Hasil Akhir (Muncul setelah submit) -->
+    <div class="card" id="result-summary">
+        <h2>Hasil Asesmen Puisi</h2>
+        <div class="score-display" id="final-score">0</div>
+        <p id="score-detail">Benar: 0 | Salah: 0 dari 30 Soal</p>
+        <div class="email-status" id="email-status">Mengirim laporan nilai ke email guru...</div>
+        <p style="font-size: 0.85rem; color: #64748b; margin-top: 15px;">Silakan gulir ke bawah untuk mencermati kunci jawaban dan pembahasan setiap butir soal.</p>
+    </div>
+
+    <!-- Wadah Soal -->
+    <form id="quiz-form">
+        <div id="questions-container"></div>
+        <button type="submit" class="btn-submit" id="submit-btn">Kirim Jawaban & Lihat Pembahasan</button>
+    </form>
+</div>
+
+<script>
+    // =========================================================================
+    // EMAIL GURU PENERIMA HASIL ASESMEN
+    // =========================================================================
+    const GURU_EMAIL = "deasyariyati02@guru.sma.belajar.id"; 
+
+    // =========================================================================
+    // BANK 30 SOAL BAHASA INDONESIA SMA - MATERI PUISI
+    // =========================================================================
+    const questions = [
+        {
+            topic: "Hakikat Puisi",
+            q: "Puisi merupakan ragam sastra yang bahasanya terikat oleh irama, matra, rima, serta penyusunan larik dan bait, dengan mengutamakan kepadatan makna.",
+            ans: true,
+            exp: "Definisi ini tepat sesuai hakikat puisi sebagai karya sastra yang memadatkan kata-kata penuh makna dan memperhatikan unsur musikalitas/keindahan bunyi. Pernyataan BENAR."
+        },
+        {
+            topic: "Unsur Fisik Puisi",
+            q: "Tema, rasa (feeling), nada, dan amanat termasuk ke dalam unsur fisik (struktur lahir) pembangun puisi.",
+            ans: false,
+            exp: "Tema, rasa, nada, dan amanat adalah unsur batin (struktur batin) puisi. Unsur fisik meliputi diksi, imaji, kata konkret, gaya bahasa, rima, dan tipografi. Pernyataan SALAH."
+        },
+        {
+            topic: "Diksi",
+            q: "Pemilihan kata yang cermat oleh penyair untuk mewakili perasaan dan menciptakan efek estetis disebut diksi.",
+            ans: true,
+            exp: "Diksi adalah pilihan kata yang dipertimbangkan maknanya (denotasi/konotasi), bunyinya, dan nilai rasanya oleh penyair. Pernyataan BENAR."
+        },
+        {
+            topic: "Imaji (Pengindraan)",
+            q: "Perhatikan kutipan larik berikut:<div class='poem-quote'>\"Gemersik dedaunan kering menyapa sunyi malam\"</div>Larik tersebut mengandung citraan (imaji) penglihatan.",
+            ans: false,
+            exp: "Kata 'gemersik' berkaitan dengan bunyi atau suara yang ditangkap oleh indra pendengaran (imaji auditif), bukan penglihatan. Pernyataan SALAH."
+        },
+        {
+            topic: "Imaji (Pengindraan)",
+            q: "Larik puisi <em>\"Hawa dingin menusuk hingga ke sumsum tulang\"</em> menggunakan citraan perabaan (taktil).",
+            ans: true,
+            exp: "Sensasi suhu dingin yang dirasakan kulit termasuk dalam pencitraan perabaan atau taktil. Pernyataan BENAR."
+        },
+        {
+            topic: "Kata Konkret",
+            q: "Kata konkret dalam puisi berfungsi untuk membangkitkan daya bayang pembaca terhadap gambaran yang ingin disampaikan penyair.",
+            ans: true,
+            exp: "Kata konkret adalah kata-kata yang dapat ditangkap oleh indra (seperti 'salju', 'kerikil', 'senja') sehingga memunculkan imaji yang jelas di benak pembaca. Pernyataan BENAR."
+        },
+        {
+            topic: "Majas Personifikasi",
+            q: "Perhatikan kutipan puisi berikut:<div class='poem-quote'>\"Ombak berlarian mengejar bibir pantai yang tersenyum\"</div>Majas yang dominan pada larik tersebut adalah majas personifikasi.",
+            ans: true,
+            exp: "Benda mati ('ombak' dan 'pantai') digambarkan memiliki sifat atau perilaku seperti manusia ('berlarian', 'mengejar', 'tersenyum'). Pernyataan BENAR."
+        },
+        {
+            topic: "Majas Metafora",
+            q: "Ungkapan <em>\"Engkau adalah pelita dalam gelap hidupku\"</em> menggunakan majas simile karena membandingkan dua hal secara langsung.",
+            ans: false,
+            exp: "Ungkapan tersebut menggunakan majas metafora (perbandingan langsung tanpa kata hubung). Simile menggunakan kata pembanding seperti 'bagai', 'laksana', atau 'seperti'. Pernyataan SALAH."
+        },
+        {
+            topic: "Majas Hiperbola",
+            q: "Larik puisi <em>\"Air matanya mengalir menganak sungai membasahi bumi\"</em> mengandung majas hiperbola.",
+            ans: true,
+            exp: "Hiperbola adalah gaya bahasa yang melebih-lebihkan kenyataan untuk mendapatkan efek penekanan emosi yang kuat. Pernyataan BENAR."
+        },
+        {
+            topic: "Rima (Persajakan)",
+            q: "Pengulangan bunyi vokal yang sama pada kata-kata dalam satu larik puisi (misalnya: <em>a-i-u</em> yang berulang) disebut aliterasi.",
+            ans: false,
+            exp: "Pengulangan bunyi vokal disebut asonansi. Aliterasi adalah pengulangan bunyi konsonan pada awal kata yang berdekatan. Pernyataan SALAH."
+        },
+        {
+            topic: "Rima Akhir",
+            q: "Pantun merupakan contoh puisi lama yang memiliki pola rima akhir silang (a-b-a-b).",
+            ans: true,
+            exp: "Ciri khas pantun adalah bersajak a-b-a-b, terdiri atas 4 larik per bait, dengan larik 1–2 sebagai sampiran dan larik 3–4 sebagai isi. Pernyataan BENAR."
+        },
+        {
+            topic: "Tipografi",
+            q: "Bentuk penulisan puisi yang tidak selalu rata kiri, kadang membentuk zig-zag, rata tengah, atau tanpa tanda baca disebut tipografi.",
+            ans: true,
+            exp: "Tipografi (perwajahan puisi) adalah tatanan larik, bait, penggunaan huruf kapital, dan tanda baca yang membentuk visual puisi. Pernyataan BENAR."
+        },
+        {
+            topic: "Enjambemen",
+            q: "Pemotongan kalimat atau frasa pada akhir larik puisi yang kemudian dilanjutkan ke larik berikutnya disebut enjambemen.",
+            ans: true,
+            exp: "Enjambemen digunakan penyair untuk membangun ketegangan, menjaga aliran irama, atau menekankan kata tertentu di awal larik berikutnya. Pernyataan BENAR."
+        },
+        {
+            topic: "Unsur Batin (Nada)",
+            q: "Sikap penyair terhadap pembaca (seperti menggurui, menyindir, merayu, atau mengajak) dalam puisi disebut suasana.",
+            ans: false,
+            exp: "Sikap penyair terhadap pembaca disebut 'nada'. Sementara 'suasana' adalah keadaan jiwa pembaca setelah membaca puisi tersebut. Pernyataan SALAH."
+        },
+        {
+            topic: "Unsur Batin (Rasa)",
+            q: "Rasa (feeling) dalam puisi berkaitan erat dengan latar belakang sosial dan psikologis penyair dalam menyikapi pokok persoalan.",
+            ans: true,
+            exp: "Rasa mencerminkan sikap emosional penyair terhadap tema yang diangkat, misalnya rasa haru, marah, simpati, atau kecewa. Pernyataan BENAR."
+        },
+        {
+            topic: "Makna Konotasi",
+            q: "Kata <em>\"meja hijau\"</em> dalam puisi yang bermakna pengadilan menggunakan makna denotatif.",
+            ans: false,
+            exp: "Makna 'pengadilan' pada frasa 'meja hijau' adalah makna kiasan atau konotatif, bukan makna sebenarnya (denotatif). Pernyataan SALAH."
+        },
+        {
+            topic: "Jenis Puisi Baru",
+            q: "Puisi baru yang berisi curahan kesedihan atau ratapan dukacita atas kematian seseorang disebut elegi.",
+            ans: true,
+            exp: "Elegi adalah syair atau nyanyian ratapan yang mengungkapkan dukacita mendalam. Pernyataan BENAR."
+        },
+        {
+            topic: "Jenis Puisi Baru",
+            q: "Puisi yang berisi pujaan atau sanjungan terhadap pahlawan, tanah air, atau tokoh besar disebut epigram.",
+            ans: false,
+            exp: "Puisi sanjungan terhadap pahlawan/tanah air disebut 'ode'. Epigram adalah puisi yang berisi tuntunan atau ajaran hidup. Pernyataan SALAH."
+        },
+        {
+            topic: "Puisi Kontemporer",
+            q: "Puisi kontemporer karya Sutardji Calzoum Bachri dikenal karena berupaya membebaskan kata dari beban makna kamus dan menonjolkan kekuatan bunyi (mantra).",
+            ans: true,
+            exp: "Dalam kredo puisinya, Sutardji menyatakan ingin mengembalikan kata kepada kebebasan seperti dalam tradisi mantra. Pernyataan BENAR."
+        },
+        {
+            topic: "Analisis Puisi Chairil Anwar",
+            q: "Perhatikan penggalan puisi <em>Aku</em> karya Chairil Anwar:<div class='poem-quote'>\"Aku ini binatang jalang / Dari kumpulannya terbuang\"</div>Larik tersebut menggambarkan semangat individualitas dan kebebasan yang tidak mau terikat aturan yang mengekang.",
+            ans: true,
+            exp: "Metafora 'binatang jalang' melambangkan jiwa pemberontak yang bebas, mandiri, dan menolak tunduk pada penindasan. Pernyataan BENAR."
+        },
+        {
+            topic: "Musikalisasi Puisi",
+            q: "Dalam kegiatan musikalisasi puisi, pelaku pertunjukan diperbolehkan mengganti seluruh lirik puisi asli agar sesuai dengan nada lagu.",
+            ans: false,
+            exp: "Aturan utama musikalisasi puisi adalah tidak boleh mengubah, menambah, atau mengurangi teks puisi asli karya penyair. Pernyataan SALAH."
+        },
+        {
+            topic: "Pembacaan Puisi (Deklamasi)",
+            q: "Membacakan puisi tanpa membawa teks dengan disertai penghayatan, mimik, dan gerak tubuh yang ekspresif disebut deklamasi.",
+            ans: true,
+            exp: "Deklamasi adalah penyajian puisi secara lisan di depan umum tanpa teks (hafalan) dengan penuh penjiwaan dan gestur. Pernyataan BENAR."
+        },
+        {
+            topic: "Teknik Vokal Puisi",
+            q: "Tanda jeda garis miring dua (//) dalam naskah pembacaan puisi menandakan pembaca harus berhenti sebentar untuk mengambil napas singkat di tengah larik.",
+            ans: false,
+            exp: "Tanda (/) menandakan jeda sebentar (setara koma), tanda (//) menandakan jeda agak lama (setara titik/akhir larik), dan (///) menandakan berhenti total di akhir puisi. Pernyataan SALAH."
+        },
+        {
+            topic: "Intonasi dan Pelafalan",
+            q: "Kejelasan pengucapan bunyi huruf vokal dan konsonan saat membacakan puisi disebut artikulasi.",
+            ans: true,
+            exp: "Artikulasi adalah ketepatan dan kejelasan pelafalan kata demi kata sehingga pendengar dapat menangkap isi puisi dengan jelas. Pernyataan BENAR."
+        },
+        {
+            topic: "Parafrase Puisi",
+            q: "Memparafrasekan puisi berarti mengubah bentuk puisi menjadi bentuk prosa (cerita) tanpa mengubah makna asli yang terkandung di dalamnya.",
+            ans: true,
+            exp: "Parafrase bertujuan memudahkan pemahaman isi puisi dengan menambahkan kata-kata penghubung yang dilesapkan penyair. Pernyataan BENAR."
+        },
+        {
+            topic: "Puisi Lama (Gurindam)",
+            q: "Gurindam merupakan puisi lama yang terdiri atas dua larik dalam satu bait, bersajak a-a, dengan larik pertama berisi sebab/syarat dan larik kedua berisi akibat/jawaban.",
+            ans: true,
+            exp: "Struktur gurindam (seperti Gurindam Dua Belas karya Raja Ali Haji) memiliki pola rima a-a dan hubungan sebab-akibat antarkalimatnya. Pernyataan BENAR."
+        },
+        {
+            topic: "Puisi Lama (Syair)",
+            q: "Sama seperti pantun, dua larik pertama pada syair berfungsi sebagai sampiran dan dua larik terakhir sebagai isi.",
+            ans: false,
+            exp: "Syair bersajak a-a-a-a dan keempat lariknya merupakan rangkaian isi/cerita yang utuh (tidak memiliki sampiran). Pernyataan SALAH."
+        },
+        {
+            topic: "Lambang / Simbol",
+            q: "Dalam puisi, warna putih atau burung merpati sering digunakan sebagai simbol (lambang) kesucian dan perdamaian.",
+            ans: true,
+            exp: "Penggunaan simbol/lambang memungkinkan penyair menyampaikan gagasan abstrak melalui benda atau warna yang dikenal luas. Pernyataan BENAR."
+        },
+        {
+            topic: "Majas Ironi",
+            q: "Larik <em>\"Harum benar bau keringatmu setelah seharian berlari di bawah terik matahari\"</em> menggunakan majas ironi.",
+            ans: true,
+            exp: "Ironi adalah sindiran halus yang menyatakan hal sebaliknya dari kenyataan sebenarnya ('harum' untuk menyebut bau keringat). Pernyataan BENAR."
+        },
+        {
+            topic: "Menulis Puisi",
+            q: "Langkah awal yang paling efektif dalam menulis puisi adalah menentukan tema atau pengalaman emosional yang paling berkesan, kemudian mengembangkannya melalui diksi yang puitis.",
+            ans: true,
+            exp: "Menentukan tema/ide dasar menjadi fondasi utama sebelum penyair merangkai kata konkret, majas, dan rima. Pernyataan BENAR."
+        }
+    ];
+
+    // =========================================================================
+    // RENDER SOAL KE DALAM HALAMAN
+    // =========================================================================
+    const container = document.getElementById('questions-container');
+
+    questions.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.id = `q-card-${index}`;
+        card.innerHTML = `
+            <div class="question-header">
+                <strong>Soal Nomor ${index + 1}</strong>
+                <span class="badge">${item.topic}</span>
+            </div>
+            <div class="question-text">${item.q}</div>
+            <div class="options-grid">
+                <label class="option-label">
+                    <input type="radio" name="q${index}" value="true" required>
+                    BENAR
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q${index}" value="false" required>
+                    SALAH
+                </label>
+            </div>
+            <div class="explanation-box" id="exp-${index}"></div>
+        `;
+        container.appendChild(card);
+    });
+
+    // =========================================================================
+    // PENILAIAN OTOMATIS & PENGIRIMAN KE EMAIL GURU
+    // =========================================================================
+    document.getElementById('quiz-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const studentName = document.getElementById('student-name').value.trim();
+        const studentClass = document.getElementById('student-class').value;
+
+        if (!studentName || !studentClass) {
+            alert("Harap isi Nama Lengkap dan Kelas terlebih dahulu!");
+            document.getElementById('identity-card').scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+
+        let correctCount = 0;
+        let wrongCount = 0;
+        let detailReport = [];
+
+        const submitBtn = document.getElementById('submit-btn');
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Memproses Nilai & Mengirim Email...";
+
+        questions.forEach((item, index) => {
+            const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAnswer = selectedOption.value === "true";
+            const isCorrect = (userAnswer === item.ans);
+            const expBox = document.getElementById(`exp-${index}`);
+
+            // Kunci pilihan setelah dikirim
+            document.querySelectorAll(`input[name="q${index}"]`).forEach(inp => inp.disabled = true);
+
+            if (isCorrect) {
+                correctCount++;
+                expBox.className = "explanation-box explanation-correct";
+                expBox.innerHTML = `<strong>✓ Jawaban Anda Benar!</strong><br><strong>Pembahasan:</strong> ${item.exp}`;
+                detailReport.push(`No.${index + 1} [BENAR]`);
+            } else {
+                wrongCount++;
+                const kunciTeks = item.ans ? "BENAR" : "SALAH";
+                expBox.className = "explanation-box explanation-wrong";
+                expBox.innerHTML = `<strong>✗ Jawaban Anda Salah.</strong> Kunci Jawaban: <strong>${kunciTeks}</strong><br><strong>Pembahasan:</strong> ${item.exp}`;
+                detailReport.push(`No.${index + 1} [SALAH - Jawab: ${userAnswer ? 'B' : 'S'}]`);
+            }
+            expBox.style.display = "block";
+        });
+
+        // Hitung nilai skala 100
+        const finalScore = Math.round((correctCount / questions.length) * 100);
+
+        // Tampilkan hasil di bagian atas
+        document.getElementById('final-score').innerText = finalScore;
+        document.getElementById('score-detail').innerText = `Benar: ${correctCount} | Salah: ${wrongCount} dari ${questions.length} Soal`;
+        document.getElementById('result-summary').style.display = "block";
+        document.getElementById('result-summary').scrollIntoView({ behavior: 'smooth' });
+
+        // Kirim hasil ke email guru melalui FormSubmit AJAX
+        const statusEl = document.getElementById('email-status');
+        
+        fetch(`https://formsubmit.co/ajax/${GURU_EMAIL}`, {
+            method: "POST",
+            headers: { 
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                _subject: `Hasil Asesmen Puisi SMA - ${studentName} (${studentClass})`,
+                Mata_Pelajaran: "Bahasa Indonesia (Materi Puisi)",
+                Nama_Siswa: studentName,
+                Kelas: studentClass,
+                Nilai_Akhir: finalScore,
+                Jumlah_Benar: `${correctCount} dari ${questions.length}`,
+                Jumlah_Salah: wrongCount,
+                Waktu_Selesai: new Date().toLocaleString('id-ID'),
+                Rincian_Jawaban: detailReport.join(" | ")
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            statusEl.style.backgroundColor = "#dcfce7";
+            statusEl.style.color = "#166534";
+            statusEl.innerText = `✓ Laporan nilai berhasil dikirim ke ${GURU_EMAIL}!`;
+            submitBtn.innerText = "Asesmen Selesai & Terkirim";
+        })
+        .catch(error => {
+            statusEl.style.backgroundColor = "#fef9c3";
+            statusEl.style.color = "#854d0e";
+            statusEl.innerText = "⚠ Nilai tampil di layar, namun pengiriman email tertunda (periksa koneksi internet atau aktivasi email).";
+            submitBtn.innerText = "Asesmen Selesai";
+        });
+    });
+</script>
+
+</body>
+</html>
